@@ -4,3 +4,4 @@ period,version,months,label,reports,status_when_locked,locked_at_utc,sha256
 2026-04,1,2026-04,PRACTICE (not an official prediction),222,clean,2026-12-30T03:01:53+00:00,3087e009939b3eb5d07fd816249f0e23e68f49ef8e62fb24b12cd0ff2873cee4
 2026-05,1,2026-05,PRACTICE (not an official prediction),100,clean,2026-12-30T03:05:21+00:00,b15f5130a42f36cdc67d9d4805fb03bb22560927e5dbaeaea7c7e8e437f441f5
 2026-06,1,2026-06,PRACTICE (not an official prediction),103,clean,2026-12-30T03:08:40+00:00,7a5b1e50663f9ecc7849105bdbc683fc5ad4d051f628b1c9ff10fe9e263571db
+2026-07,1,2026-07,PRACTICE (not an official prediction),62,clean,2026-12-30T03:11:57+00:00,9cfbbc3b6b12f1cad68c12ace8e5c865db68a86c76ba621cc6d1409c7007b178
