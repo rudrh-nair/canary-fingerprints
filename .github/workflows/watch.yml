@@ -1,0 +1,17 @@
+# Emails the owner if a fingerprint is missing.  Reads only this page.
+name: Is the fingerprint here?
+on:
+  schedule:
+    - cron: "43 10 20-26 * *"
+  workflow_dispatch:
+permissions: { contents: read, issues: write }
+jobs:
+  watch:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - run: python3 watch.py
+        env:
+          GH_TOKEN: ${{ github.token }}
