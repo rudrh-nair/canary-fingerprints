@@ -14,8 +14,13 @@ def periods(name):
     with open(name, encoding="utf-8", newline="") as fh: return {r["period"] for r in csv.DictReader(fh)}
 
 
+def warn(p, owner, gh):
+    """Open one issue for each missing month.  It mentions the owner, so that GitHub emails the whole text."""
+    title = f"No fingerprint for {p} yet"
+    if title in gh("issue", "list", "--state", "all", "--limit", "200", "--json", "title"): return False
+    gh("issue", "create", "--title", title, "--body", f"The fingerprint for {p} should be here by now. Check the monthly job.\n\nFor @{owner}"); return True
+
+
 if __name__ == "__main__":
     p = missing(dt.datetime.now(dt.timezone.utc).date(), periods("fingerprints.csv"), periods("delays.csv")); print("missing:", p)
-    if p:
-        repo, owner, title = os.environ["GITHUB_REPOSITORY"], os.environ["GITHUB_REPOSITORY_OWNER"], f"No fingerprint for {p} yet"; gh = lambda *a: subprocess.run(["gh", *a, "-R", repo], check=True, capture_output=True, text=True).stdout
-        if title not in gh("issue", "list", "--state", "all", "--limit", "200", "--json", "title"): gh("issue", "create", "--title", title, "--assignee", owner, "--body", f"The fingerprint for {p} should be here by now. Check the monthly job.")
+    if p: warn(p, os.environ["GITHUB_REPOSITORY_OWNER"], lambda *a: subprocess.run(["gh", *a, "-R", os.environ["GITHUB_REPOSITORY"]], check=True, capture_output=True, text=True).stdout)
